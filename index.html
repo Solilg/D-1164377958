@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Italianísima · Fábrica de Pastas · General Rodríguez</title>
+<meta name="description" content="Italianísima, fábrica de pastas caseras en General Rodríguez. Pastas frescas con elaboración a la vista, delivery y promos especiales por día.">
+<meta name="theme-color" content="#d42a20">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Caprasimo&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --rojo:#d42a20;
+    --rojo-osc:#a81d16;
+    --verde:#1f8a3c;
+    --crema:#fbf0ea;
+    --crema-2:#f6e4da;
+    --masa:#f3d48a;
+    --tinta:#2b1a16;
+    --gris:#6d5a54;
+    --radio:22px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Outfit',system-ui,sans-serif;color:var(--tinta);background:var(--crema);line-height:1.55;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  a{color:inherit}
+
+  .mantel{
+    background-color:#fff;
+    background-image:
+      linear-gradient(90deg, rgba(212,42,32,.55) 50%, transparent 50%),
+      linear-gradient(rgba(212,42,32,.55) 50%, transparent 50%);
+    background-size:44px 44px;
+  }
+  .bandera{display:flex;height:7px}
+  .bandera span{flex:1}
+  .bandera span:nth-child(1){background:var(--verde)}
+  .bandera span:nth-child(2){background:#fff}
+  .bandera span:nth-child(3){background:var(--rojo)}
+
+  .wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+  .tit{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;color:var(--rojo);line-height:1;letter-spacing:.5px}
+  .kicker{font-weight:600;font-size:.85rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--verde);display:inline-flex;align-items:center;gap:10px;margin-bottom:12px}
+  .kicker::before{content:"";width:26px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--verde) 33%,#fff 33% 66%,var(--rojo) 66%)}
+  section{padding:76px 0}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:50;background:rgba(251,240,234,.93);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(212,42,32,.12)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .marca{display:flex;align-items:center;gap:10px;text-decoration:none}
+  .marca img{width:50px;height:50px;border-radius:50%;object-fit:cover;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+  .marca b{font-family:'Caprasimo',serif;font-weight:400;color:var(--rojo);font-size:1.3rem;line-height:1}
+  .marca small{display:block;font-size:.72rem;color:var(--gris);letter-spacing:1px;text-transform:uppercase;margin-top:3px}
+  .nav ul{display:none;list-style:none;gap:26px}
+  .nav ul a{text-decoration:none;font-weight:600;font-size:.95rem}
+  .nav ul a:hover{color:var(--rojo)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:'Outfit',sans-serif;font-weight:700;text-decoration:none;border:0;cursor:pointer;border-radius:999px;transition:transform .2s, box-shadow .2s, background .2s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-wa{background:#25d366;color:#fff;box-shadow:0 8px 22px rgba(37,211,102,.35)}
+  .btn-wa:hover{background:#1ebe5a}
+  .btn-sm{padding:10px 16px;font-size:.9rem}
+  .btn-sm svg{width:18px;height:18px}
+
+  /* Hero */
+  .hero{position:relative;padding:54px 0 0;overflow:hidden}
+  .hero-card{position:relative;background:var(--crema);border-radius:28px;padding:38px 24px 30px;text-align:center;box-shadow:0 24px 60px rgba(120,20,10,.25);max-width:620px;margin:0 auto}
+  .hero-logo{width:150px;height:150px;border-radius:50%;margin:-100px auto 14px;border:6px solid var(--crema);box-shadow:0 10px 28px rgba(0,0,0,.18);object-fit:cover;background:#fff}
+  .hero h1{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;color:var(--rojo);font-size:clamp(2.6rem,10vw,4.4rem);line-height:.95}
+  .hero h1 em{display:block;font-family:'Caprasimo',serif;font-style:normal;text-transform:none;color:var(--verde);font-size:.55em;margin-bottom:6px}
+  .hero p.lead{font-size:1.1rem;color:var(--gris);margin:16px auto 24px;max-width:430px}
+  .hero-ctas{display:flex;flex-direction:column;gap:12px;align-items:stretch}
+  .btn-lg{padding:17px 26px;font-size:1.08rem}
+  .btn-lg svg{width:24px;height:24px}
+  .btn-ghost{border:2px solid var(--rojo);color:var(--rojo);background:transparent}
+  .btn-ghost:hover{background:var(--rojo);color:#fff}
+  .badges{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:22px}
+  .badge{font-size:.85rem;font-weight:600;background:#fff;border:1px solid rgba(212,42,32,.18);padding:7px 13px;border-radius:999px}
+  .badge .st{color:#e7a50b}
+  .hero-spacer{height:110px}
+  .hero-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:-60px;position:relative;z-index:2}
+  .hero-strip img{aspect-ratio:1;object-fit:cover;width:100%;border-radius:18px;border:5px solid #fff;box-shadow:0 12px 30px rgba(0,0,0,.18)}
+  .hero-strip img:nth-child(2){transform:translateY(-16px) rotate(1.5deg)}
+  .hero-strip img:nth-child(1){transform:rotate(-2deg)}
+  .hero-strip img:nth-child(3){transform:rotate(2deg)}
+
+  /* Quiénes somos */
+  .about{padding-top:80px}
+  .about-grid{display:grid;gap:34px;align-items:center}
+  .about h2{font-size:clamp(2.2rem,8vw,3.4rem)}
+  .about p{margin-top:14px;font-size:1.05rem;color:#4a3732}
+  .about-foto{position:relative}
+  .about-foto img{border-radius:var(--radio);width:100%;aspect-ratio:4/3;object-fit:cover}
+  .sello{position:absolute;right:-6px;bottom:-22px;width:118px;height:118px;border-radius:50%;background:var(--rojo);color:#fff;display:grid;place-items:center;text-align:center;font-family:'Anton',sans-serif;font-size:1rem;line-height:1.05;text-transform:uppercase;transform:rotate(-10deg);box-shadow:0 10px 24px rgba(168,29,22,.35);border:4px dashed rgba(255,255,255,.55);padding:8px}
+  .rasgos{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:26px}
+  .rasgo{background:#fff;border-radius:16px;padding:16px;display:flex;gap:12px;align-items:flex-start}
+  .rasgo .ico{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--crema-2);color:var(--rojo)}
+  .rasgo .ico svg{width:22px;height:22px}
+  .rasgo b{display:block;font-size:.98rem}
+  .rasgo span{font-size:.85rem;color:var(--gris);line-height:1.35;display:block}
+
+  /* Quote */
+  .frase{padding:70px 0;text-align:center;position:relative}
+  .frase blockquote{font-family:'Caprasimo',serif;color:#fff;font-size:clamp(1.8rem,7vw,3.2rem);line-height:1.1;text-transform:uppercase;text-shadow:0 3px 0 rgba(120,15,10,.45);max-width:780px;margin:0 auto;padding:30px 20px;background:rgba(212,42,32,.72);border-radius:26px}
+
+  /* Menú */
+  .menu-head{text-align:center;max-width:620px;margin:0 auto 38px}
+  .menu-head h2{font-size:clamp(2.4rem,9vw,3.8rem)}
+  .menu-head p{color:var(--gris);margin-top:10px}
+  .menu-grid{display:grid;gap:16px}
+  .plato{background:#fff;border-radius:var(--radio);padding:24px 22px 22px;position:relative;overflow:hidden;border:1px solid rgba(212,42,32,.1)}
+  .plato::after{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;background:var(--crema-2)}
+  .plato .p-ico{position:absolute;right:16px;top:14px;width:44px;height:44px;color:var(--rojo);z-index:1;opacity:.9}
+  .plato h3{font-family:'Anton',sans-serif;font-weight:400;font-size:2rem;color:var(--rojo);text-transform:uppercase;line-height:1;margin-bottom:12px;position:relative;z-index:1}
+  .plato ul{list-style:none}
+  .plato li{padding:7px 0;border-bottom:1px dashed rgba(212,42,32,.22);font-weight:400;display:flex;gap:10px;align-items:baseline}
+  .plato li:last-child{border-bottom:0}
+  .plato li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--verde);transform:translateY(-2px)}
+  .plato li small{color:var(--gris);font-size:.8rem;display:block}
+  .plato.dest{background:var(--rojo);color:#fff;border:0}
+  .plato.dest::after{background:rgba(255,255,255,.1)}
+  .plato.dest h3,.plato.dest .p-ico{color:#fff}
+  .plato.dest li{border-bottom-color:rgba(255,255,255,.3)}
+  .plato.dest li::before{background:var(--masa)}
+  .plato.dest li small{color:rgba(255,255,255,.8)}
+  .agregados{margin-top:18px;background:var(--verde);color:#fff;border-radius:var(--radio);padding:26px 22px;display:grid;gap:18px;align-items:center}
+  .agregados h3{font-family:'Anton',sans-serif;font-weight:400;font-size:1.9rem;text-transform:uppercase;line-height:1}
+  .agregados h3 span{color:var(--masa)}
+  .agregados p{opacity:.9;margin-top:6px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chips span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);padding:8px 14px;border-radius:999px;font-weight:600;font-size:.92rem}
+  .menu-cta{text-align:center;margin-top:30px}
+
+  /* Tips */
+  .tips{background:var(--crema-2)}
+  .tips-grid{display:grid;gap:14px;margin-top:26px;counter-reset:t}
+  .tip{background:#fff;border-radius:18px;padding:20px 20px 20px 74px;position:relative;font-weight:600;font-size:1.05rem}
+  .tip::before{counter-increment:t;content:counter(t);position:absolute;left:18px;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;background:var(--rojo);color:#fff;font-family:'Anton',sans-serif;font-size:1.3rem;display:grid;place-items:center}
+  .tips h2{font-size:clamp(2.1rem,8vw,3rem)}
+  .tips .secreto{margin-top:20px;color:var(--rojo);font-family:'Caprasimo',serif;font-size:1.25rem}
+
+  /* Galería */
+  .gal-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px;margin-bottom:28px}
+  .gal-head h2{font-size:clamp(2.3rem,8vw,3.4rem)}
+  .galeria{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  .galeria figure{overflow:hidden;border-radius:18px;position:relative;cursor:zoom-in;background:var(--crema-2)}
+  .galeria img{width:100%;height:100%;object-fit:cover;aspect-ratio:1;transition:transform .5s}
+  .galeria figure:hover img{transform:scale(1.06)}
+  .galeria figure.alta{grid-row:span 2}
+  .galeria figure.alta img{aspect-ratio:auto;height:100%}
+  .galeria figcaption{position:absolute;left:10px;bottom:10px;background:rgba(255,255,255,.92);font-weight:600;font-size:.8rem;padding:5px 11px;border-radius:999px}
+  .lightbox{position:fixed;inset:0;background:rgba(25,10,8,.9);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
+  .lightbox.on{display:flex}
+  .lightbox img{max-height:86vh;border-radius:14px}
+  .lightbox button{position:absolute;top:16px;right:16px;width:46px;height:46px;border-radius:50%;border:0;background:#fff;font-size:1.5rem;cursor:pointer}
+
+  /* Contacto */
+  .contacto{color:#fff;position:relative}
+  .contacto-card{background:var(--rojo);border-radius:30px;padding:40px 24px;box-shadow:0 24px 60px rgba(120,20,10,.3);display:grid;gap:30px}
+  .contacto h2{color:#fff;font-size:clamp(2.4rem,9vw,3.6rem)}
+  .contacto .kicker{color:var(--masa)}
+  .contacto p.sub{opacity:.92;margin-top:10px;font-size:1.05rem}
+  .contacto .btn-wa{width:100%;margin-top:24px;padding:19px 24px;font-size:1.15rem}
+  .contacto .btn-wa svg{width:26px;height:26px}
+  .btn-ig{width:100%;margin-top:12px;padding:15px 24px;font-size:1rem;background:#fff;color:var(--rojo)}
+  .btn-ig svg{width:22px;height:22px}
+  .datos{display:grid;gap:12px}
+  .dato{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:18px;padding:16px 18px;display:flex;gap:14px}
+  .dato .ico{flex:none;width:42px;height:42px;border-radius:12px;background:#fff;color:var(--rojo);display:grid;place-items:center}
+  .dato .ico svg{width:22px;height:22px}
+  .dato b{display:block;font-size:.8rem;text-transform:uppercase;letter-spacing:1.5px;opacity:.85;margin-bottom:2px}
+  .dato a{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.45)}
+  .horario{display:flex;justify-content:space-between;gap:10px}
+  .horario + .horario{margin-top:2px}
+
+  /* Localidad */
+  .zona{text-align:center;padding-top:20px}
+  .zona h2{font-size:clamp(2.2rem,8vw,3.2rem)}
+  .zona p{color:var(--gris);max-width:560px;margin:12px auto 24px}
+  .pin{width:74px;height:74px;margin:0 auto 18px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--rojo);box-shadow:0 10px 24px rgba(212,42,32,.18)}
+  .pin svg{width:36px;height:36px}
+
+  footer{background:var(--tinta);color:#e9d9d3;text-align:center;padding:34px 20px 26px}
+  footer .f-marca{font-family:'Caprasimo',serif;font-size:1.6rem;color:#fff}
+  footer p{font-size:.9rem;opacity:.8;margin-top:6px}
+  footer .credito{font-size:.72rem;opacity:.55;margin-top:18px}
+
+  .wa-flot{position:fixed;right:16px;bottom:16px;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.25);z-index:60;transition:transform .2s}
+  .wa-flot:hover{transform:scale(1.08)}
+  .wa-flot svg{width:32px;height:32px;color:#fff}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease, transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (min-width:640px){
+    .hero-ctas{flex-direction:row;justify-content:center}
+    .menu-grid{grid-template-columns:repeat(2,1fr)}
+    .tips-grid{grid-template-columns:repeat(3,1fr)}
+    .tip{padding:64px 20px 22px}
+    .tip::before{top:18px;transform:none}
+    .galeria{grid-template-columns:repeat(3,1fr)}
+    .rasgos{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (min-width:900px){
+    .nav ul{display:flex}
+    section{padding:100px 0}
+    .hero{padding-top:90px}
+    .hero-card{padding:44px 50px 36px}
+    .hero-strip{max-width:860px;margin-inline:auto;gap:18px}
+    .about-grid{grid-template-columns:1fr 1.05fr;gap:60px}
+    .menu-grid{grid-template-columns:repeat(3,1fr)}
+    .agregados{grid-template-columns:1fr 1.2fr;padding:32px 36px}
+    .contacto-card{grid-template-columns:1fr 1fr;padding:56px;gap:50px;align-items:center}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none;transition:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="bandera" aria-hidden="true"><span></span><span></span><span></span></div>
+<header>
+  <div class="wrap nav">
+    <a class="marca" href="#inicio">
+      <img src="img/perfil-whatsapp.jpg" alt="Logo de Italianísima, Fábrica de Pastas">
+      <span><b>Italianísima</b><small>Fábrica de Pastas</small></span>
+    </a>
+    <ul>
+      <li><a href="#nosotros">Nosotros</a></li>
+      <li><a href="#pastas">Pastas</a></li>
+      <li><a href="#galeria">Galería</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+    <a class="btn btn-wa btn-sm" href="https://wa.me/5491164377958?text=Hola%20Italian%C3%ADsima!%20Quer%C3%ADa%20hacer%20un%20pedido" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-.9 1.2-.3.2-.6.1a8 8 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.6.7.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
+      Pedí
+    </a>
+  </div>
+</header>
+
+<!-- PORTADA -->
+<section class="hero mantel" id="inicio">
+  <div class="wrap">
+    <div class="hero-card" style="margin-top:70px">
+      <img class="hero-logo" src="img/perfil-whatsapp.jpg" alt="Italianísima">
+      <h1><em>Fábrica de Pastas</em>Italianísima</h1>
+      <p class="lead">Las mejores pastas caseras, con elaboración a la vista. Frescas, hechas todos los días en General Rodríguez.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-wa btn-lg" href="https://wa.me/5491164377958?text=Hola%20Italian%C3%ADsima!%20Quer%C3%ADa%20hacer%20un%20pedido" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-.9 1.2-.3.2-.6.1a8 8 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.6.7.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
+          Hacé tu pedido
+        </a>
+        <a class="btn btn-ghost btn-lg" href="#pastas">Ver las pastas</a>
+      </div>
+      <div class="badges">
+        <span class="badge"><span class="st">★</span> 4.5 en Google · 169 opiniones</span>
+        <span class="badge">🛵 Delivery</span>
+        <span class="badge">🍝 Promos por día</span>
+      </div>
+    </div>
+    <div class="hero-spacer"></div>
+  </div>
+</section>
+<div class="wrap">
+  <div class="hero-strip">
+    <img src="img/sol-captura-20261217-135024.png" alt="Ñoquis de papa y de verdura">
+    <img src="img/sol-captura-20261217-135049.png" alt="Plancha de ravioles caseros">
+    <img src="img/sol-captura-20261217-135328.png" alt="Canelones de verdura con salsa fileto">
+  </div>
+</div>
+
+<!-- QUIÉNES SOMOS -->
+<section class="about" id="nosotros">
+  <div class="wrap about-grid">
+    <div class="reveal">
+      <div class="kicker">Quiénes somos</div>
+      <h2 class="tit">Pasta como la de la nonna</h2>
+      <p>En Italianísima amasamos todos los días, a la vista, con la receta de siempre. Pastas frescas y crudas para que las cocines en tu casa y lleguen a la mesa como recién hechas.</p>
+      <p>Sorrentinos, ravioles, ñoquis, fideos, lasagnas y canelones: lo de todos los domingos, para cualquier día de la semana.</p>
+      <div class="rasgos">
+        <div class="rasgo">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div>
+          <div><b>A la vista</b><span>Mirá cómo las hacemos</span></div>
+        </div>
+        <div class="rasgo">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20M5 5l14 14M19 5 5 19"/></svg></div>
+          <div><b>Frescas</b><span>Hechas en el día</span></div>
+        </div>
+        <div class="rasgo">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 17h4l3-7h4l1 7M13 10l-2-4H8"/></svg></div>
+          <div><b>Delivery</b><span>Te las llevamos</span></div>
+        </div>
+        <div class="rasgo">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></div>
+          <div><b>Promos</b><span>Especiales cada día</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="about-foto reveal">
+      <img src="img/sol-captura-20261217-135147.png" alt="Fideos caseros recién cortados">
+      <div class="sello">Hecho<br>en casa<br>a mano</div>
+    </div>
+  </div>
+</section>
+
+<!-- FRASE -->
+<div class="frase mantel">
+  <div class="wrap">
+    <blockquote class="reveal">Mientras uno esté vivo debe comer pastas lo más que pueda</blockquote>
+  </div>
+</div>
+
+<!-- PASTAS -->
+<section id="pastas">
+  <div class="wrap">
+    <div class="menu-head reveal">
+      <div class="kicker">Nuestras pastas</div>
+      <h2 class="tit">Elegí tu favorita</h2>
+      <p>Pastas frescas y crudas, listas para hervir. Consultanos por WhatsApp las promos del día.</p>
+    </div>
+    <div class="menu-grid">
+      <article class="plato dest reveal">
+        <svg class="p-ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="24" cy="24" r="15"/><circle cx="24" cy="24" r="9" stroke-dasharray="2 3"/></svg>
+        <h3>Sorrentinos</h3>
+        <ul>
+          <li>Ricota y jamón</li>
+          <li>Ricota y verdura</li>
+          <li>Jamón y muzzarella</li>
+          <li>Ricota, jamón y nuez</li>
+          <li>Pollo y verdura</li>
+        </ul>
+      </article>
+      <article class="plato reveal">
+        <svg class="p-ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="30" height="30" rx="3"/><rect x="16" y="16" width="16" height="16" rx="5"/></svg>
+        <h3>Ravioles</h3>
+        <ul>
+          <li>Ricota y jamón</li>
+          <li>Ricota y verdura</li>
+          <li>4 quesos</li>
+        </ul>
+      </article>
+      <article class="plato reveal">
+        <svg class="p-ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="6" y="6" width="36" height="36" rx="4"/><rect x="14" y="14" width="20" height="20" rx="7"/></svg>
+        <h3>Raviolones</h3>
+        <ul>
+          <li>Ricota y jamón</li>
+          <li>Ricota y verdura</li>
+          <li>Pollo y verdura</li>
+          <li>Calabaza y queso</li>
+        </ul>
+      </article>
+      <article class="plato reveal">
+        <svg class="p-ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5"><ellipse cx="24" cy="24" rx="10" ry="15"/><path d="M15 17h18M14 23h20M15 29h18"/></svg>
+        <h3>Ñoquis</h3>
+        <ul>
+          <li>De papa</li>
+          <li>De verdura</li>
+        </ul>
+      </article>
+      <article class="plato reveal">
+        <svg class="p-ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M8 14c8 4 16-4 32 0M8 22c8 4 16-4 32 0M8 30c8 4 16-4 32 0M8 38c8 4 16-4 32 0"/></svg>
+        <h3>Fideos</h3>
+        <ul>
+          <li>Al huevo</li>
+          <li>De verdura</li>
+          <li>De morrón</li>
+        </ul>
+      </article>
+      <article class="plato reveal">
+        <svg class="p-ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M8 14h32M8 22h32M8 30h32M8 38h32"/><path d="M8 14v24M40 14v24"/></svg>
+        <h3>Lasagna</h3>
+        <ul>
+          <li>Ricota y jamón / Jamón y muzzarella<small>Opción 1</small></li>
+          <li>Ricota y verdura / Calabaza y muzzarella<small>Opción 2</small></li>
+          <li>Pollo y verdura / Jamón y muzzarella<small>Opción 3</small></li>
+        </ul>
+      </article>
+      <article class="plato dest reveal">
+        <svg class="p-ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="6" y="14" width="36" height="9" rx="4.5"/><rect x="6" y="27" width="36" height="9" rx="4.5"/></svg>
+        <h3>Canelones</h3>
+        <ul>
+          <li>Ricota y jamón</li>
+          <li>Ricota y verdura</li>
+          <li>Pollo y verdura</li>
+          <li>Jamón y muzzarella</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="agregados reveal">
+      <div>
+        <h3>El toque final <span>lo cambia todo</span></h3>
+        <p>¡No te quedes sin tu agregado! Sumalo a tu pedido.</p>
+      </div>
+      <div class="chips">
+        <span>🍅 Salsa fileto</span>
+        <span>🥛 Salsa blanca</span>
+        <span>🌿 Pesto</span>
+        <span>🧀 Queso en hebras</span>
+      </div>
+    </div>
+
+    <div class="menu-cta reveal">
+      <a class="btn btn-wa btn-lg" href="https://wa.me/5491164377958?text=Hola%20Italian%C3%ADsima!%20%C2%BFQu%C3%A9%20promos%20tienen%20hoy%3F" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-.9 1.2-.3.2-.6.1a8 8 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.6.7.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
+        Preguntá por las promos del día
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- TIPS -->
+<section class="tips">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="kicker">Tips de la casa</div>
+      <h2 class="tit">Para unas pastas perfectas</h2>
+    </div>
+    <div class="tips-grid">
+      <div class="tip reveal">Mucha agua y siempre hirviendo.</div>
+      <div class="tip reveal">¡No las pases de cocción!</div>
+      <div class="tip reveal">Mezclalas con tu salsa favorita.</div>
+    </div>
+    <p class="secreto reveal">El secreto: ¡disfrutarlas bien fresquitas! Y de Italianísima 🍝</p>
+  </div>
+</section>
+
+<!-- GALERÍA -->
+<section id="galeria">
+  <div class="wrap">
+    <div class="gal-head reveal">
+      <div>
+        <div class="kicker">Galería</div>
+        <h2 class="tit">Recién amasadas</h2>
+      </div>
+    </div>
+    <div class="galeria">
+      <figure class="alta reveal"><img src="img/sol-captura-20261217-135033.png" alt="Sorrentinos caseros" loading="lazy"><figcaption>Sorrentinos</figcaption></figure>
+      <figure class="reveal"><img src="img/sol-captura-20261217-135024.png" alt="Ñoquis de papa y de verdura" loading="lazy"><figcaption>Ñoquis</figcaption></figure>
+      <figure class="reveal"><img src="img/sol-captura-20261217-135315.png" alt="Fideos caseros" loading="lazy"><figcaption>Fideos</figcaption></figure>
+      <figure class="reveal"><img src="img/sol-captura-20261217-135049.png" alt="Ravioles caseros" loading="lazy"><figcaption>Ravioles</figcaption></figure>
+      <figure class="reveal"><img src="img/sol-captura-20261217-135328.png" alt="Canelones con salsa" loading="lazy"><figcaption>Canelones</figcaption></figure>
+      <figure class="reveal"><img src="img/sol-captura-20261217-135147.png" alt="Fideos frescos al huevo" loading="lazy"><figcaption>Al huevo</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="contacto" id="contacto">
+  <div class="wrap">
+    <div class="contacto-card reveal">
+      <div>
+        <div class="kicker">Contacto</div>
+        <h2 class="tit">¿Pastas hoy?</h2>
+        <p class="sub">Escribinos por WhatsApp, contanos qué querés y te lo dejamos listo para retirar o te lo llevamos.</p>
+        <a class="btn btn-wa" href="https://wa.me/5491164377958?text=Hola%20Italian%C3%ADsima!%20Quer%C3%ADa%20hacer%20un%20pedido" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-.9 1.2-.3.2-.6.1a8 8 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.6.7.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
+          Pedí por WhatsApp
+        </a>
+        <a class="btn btn-ig" href="https://www.instagram.com/pastasitalianisima" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+          @pastasitalianisima
+        </a>
+      </div>
+      <div class="datos">
+        <div class="dato">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+          <div><b>Dirección</b><a href="https://maps.google.com/?cid=11006948939052628849" target="_blank" rel="noopener">2 de Abril 860, General Rodríguez</a></div>
+        </div>
+        <div class="dato">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+          <div style="flex:1"><b>Horarios</b>
+            <div class="horario"><span>Lunes a sábados</span><span>8:30 a 20:30 hs</span></div>
+            <div class="horario"><span>Domingos y feriados</span><span>9:30 a 13:30 hs</span></div>
+          </div>
+        </div>
+        <div class="dato">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div>
+          <div><b>Email</b><a href="mailto:pastasitalianisima@gmail.com">pastasitalianisima@gmail.com</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCALIDAD -->
+<section class="zona" id="zona">
+  <div class="wrap reveal">
+    <div class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+    <div class="kicker">Dónde estamos</div>
+    <h2 class="tit">General Rodríguez</h2>
+    <p>Estamos en 2 de Abril 860, General Rodríguez, provincia de Buenos Aires. Vení a buscar tus pastas o pedí delivery.</p>
+    <a class="btn btn-ghost btn-lg" href="https://maps.google.com/?cid=11006948939052628849" target="_blank" rel="noopener">Cómo llegar en Google Maps</a>
+  </div>
+</section>
+
+<div class="bandera" aria-hidden="true"><span></span><span></span><span></span></div>
+<footer>
+  <div class="f-marca">Italianísima</div>
+  <p>Fábrica de Pastas · 2 de Abril 860, General Rodríguez</p>
+  <p class="credito">Página de muestra · Diseño: Sol</p>
+</footer>
+
+<a class="wa-flot" href="https://wa.me/5491164377958?text=Hola%20Italian%C3%ADsima!" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-.9 1.2-.3.2-.6.1a8 8 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.6.7.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
+</a>
+
+<div class="lightbox" id="lb" role="dialog" aria-modal="true" aria-label="Foto ampliada">
+  <button type="button" aria-label="Cerrar">×</button>
+  <img src="" alt="">
+</div>
+
+<script>
+  // Aparición suave
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), {threshold: .12});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Galería ampliada
+  const lb = document.getElementById('lb'), lbImg = lb.querySelector('img');
+  document.querySelectorAll('.galeria figure').forEach(f => f.addEventListener('click', () => {
+    const i = f.querySelector('img'); lbImg.src = i.src; lbImg.alt = i.alt; lb.classList.add('on');
+  }));
+  const cerrar = () => lb.classList.remove('on');
+  lb.addEventListener('click', e => { if (e.target !== lbImg) cerrar(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrar(); });
+</script>
+</body>
+</html>
